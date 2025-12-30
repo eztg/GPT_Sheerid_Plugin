@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SheerID Auto Fill",
+  "version": "1.0",
+  "description": "自动填充SheerID军人验证表单。dy安心大油条",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.sheerid.com/*",
+    "https://*.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://services.sheerid.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.openai.com/*", "https://chatgpt.com/*", "https://services.sheerid.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

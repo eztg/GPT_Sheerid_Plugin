@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 500px;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      background: #fff;
+      margin: 0;
+    }
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-size: 18px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    h3 {
+      margin: 0 0 20px 0;
+      color: #000;
+      font-size: 20px;
+      font-weight: 600;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #000;
+      display: flex;
+      align-items: center;
+    }
+    .section {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+    }
+    .section-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #000;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-size: 12px;
+      font-family: 'Monaco', 'Consolas', monospace;
+      border: 1px solid #ccc;
+      padding: 12px;
+      resize: vertical;
+      background: #fff;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #000;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .row:last-child {
+      margin-bottom: 0;
+    }
+    .row label {
+      width: 80px;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+    .row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      background: #fff;
+    }
+    .row input:focus {
+      outline: none;
+      border-color: #000;
+    }
+    .row input[type="number"] {
+      width: 80px;
+      flex: none;
+    }
+    .program-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .program-id-row input {
+      flex: 1;
+      padding: 10px 12px;
+      font-family: 'Monaco', 'Consolas', monospace;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+    .program-id-row input:focus {
+      outline: none;
+      border-color: #000;
+    }
+    .program-id-row button {
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+    .current-info {
+      background: #000;
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 14px;
+      font-weight: 500;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    button {
+      padding: 12px 20px;
+      cursor: pointer;
+      border: 2px solid #000;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #000;
+    }
+    button:hover {
+      background: #000;
+      color: #fff;
+    }
+    #fillBtn {
+      flex: 1;
+      background: #000;
+      color: #fff;
+    }
+    #fillBtn:hover {
+      background: #333;
+    }
+    #saveBtn {
+      flex: 1;
+    }
+    #clearBtn {
+      padding: 8px 14px;
+      font-size: 12px;
+      border-width: 1px;
+    }
+    .status {
+      text-align: center;
+      font-size: 13px;
+      margin-bottom: 16px;
+      padding: 10px;
+      font-weight: 500;
+      min-height: 20px;
+    }
+    .status.success {
+      background: #f0f0f0;
+      border: 1px solid #000;
+      color: #000;
+    }
+    .status.error {
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+    }
+    .used-section {
+      max-height: 100px;
+      overflow-y: auto;
+    }
+    .used-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    #usedList {
+      font-size: 12px;
+      color: #333;
+    }
+    #usedList div {
+      padding: 6px 10px;
+      background: #fff;
+      margin-bottom: 4px;
+      border-left: 3px solid #000;
+    }
+    #usedList:empty::after {
+      content: '暂无记录';
+      color: #999;
+      font-style: italic;
+    }
+    .count-badge {
+      background: #000;
+      color: #fff;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .id-status {
+      font-size: 11px;
+      color: #666;
+      margin-top: 8px;
+    }
+    .id-status.has-id {
+      color: #2e7d32;
+    }
+    /* 开关样式 */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .3s;
+      border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #000;
+    }
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+    .plugin-disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h3><span class="icon">verified_user</span>SheerID 自动填充</h3>
+  
+  <div class="section" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;">
+    <div class="section-title" style="margin: 0;"><span class="icon">power_settings_new</span>插件开关</div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span id="pluginStatusText" style="font-size: 12px; color: #666;">已开启</span>
+      <label class="switch">
+        <input type="checkbox" id="pluginToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">key</span>Program ID</div>
+    <div class="program-id-row">
+      <input type="text" id="programIdInput" placeholder="自动获取或手动输入">
+      <button id="refreshIdBtn"><span class="icon">refresh</span></button>
+    </div>
+    <div class="id-status" id="idStatus">未获取</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">list_alt</span>批量数据 (first|last|branch|dob|dod)</div>
+    <textarea id="inputData" placeholder="JOHN|DOE|US ARMY|1985-01-15|2024-06-01&#10;JANE|SMITH|US NAVY|1990-03-20|2024-08-15"></textarea>
+  </div>
+
+  <div class="section">
+    <div class="row">
+      <label>当前序号</label>
+      <input type="number" id="currentIndex" value="0" min="0">
+    </div>
+    <div class="row">
+      <label>邮箱</label>
+      <input type="email" id="emailInput" placeholder="example@email.com">
+    </div>
+    <div class="current-info" id="currentInfo">当前数据: 无</div>
+  </div>
+
+  <div class="btn-row">
+    <button id="saveBtn"><span class="icon">save</span>保存</button>
+    <button id="fillBtn"><span class="icon">edit_note</span>填入表单</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="section used-section">
+    <div class="used-header">
+      <div class="section-title" style="margin:0"><span class="icon">history</span>已使用<span class="count-badge" id="usedCount">0</span></div>
+      <button id="clearBtn"><span class="icon">delete</span>清除</button>
+    </div>
+    <div id="usedList"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
